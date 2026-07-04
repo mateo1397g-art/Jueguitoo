@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Snoopy Aventura ❤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="stage">
+  <div id="frame">
+    <canvas id="game" width="960" height="540"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-pill">🦴 <span id="scoreVal">0</span></div>
+      <div class="hud-pill"><div id="livesRow"></div></div>
+      <button id="pauseBtn">⏸</button>
+    </div>
+    <div id="progressWrap" class="hidden"><div id="progressBar"></div></div>
+
+    <!-- touch controls -->
+    <div id="touchControls">
+      <div class="touch-btn" id="touchJump">⬆</div>
+    </div>
+
+    <!-- START SCREEN -->
+    <div id="screenStart" class="overlay">
+      <p class="eyebrow">Las aventuras de Snoopy</p>
+      <h1 class="title-xl">Juego de diversión con<br>Snoopy</h1>
+      <p class="subtitle">Este juego fue hecho para ti mi amor para que te diviertas espero te guste te amo disfruta la Aventuracon Snoopy</p>
+      
+      <div class="btn-row">
+        <button class="btn" id="btnPlay">Jugar</button>
+        <button class="btn secondary" id="btnLevels">Elegir nivel</button>
+      </div>
+    </div>
+
+    <!-- LEVEL SELECT -->
+    <div id="screenLevels" class="overlay hidden">
+      <p class="eyebrow">Mapa de vuelo</p>
+      <h1 class="title-xl" style="font-size:clamp(22px,4vw,34px)">Elige tu escenario</h1>
+      <div class="levels-map" id="levelsMap"></div>
+      <button class="btn ghost" id="btnBackFromLevels">← Volver</button>
+    </div>
+
+    <!-- PAUSE -->
+    <div id="screenPause" class="overlay hidden">
+      <p class="eyebrow">En pausa</p>
+      <h1 class="title-xl" style="font-size:clamp(24px,4vw,36px)">Toma aire, aviador</h1>
+      <div class="btn-row">
+        <button class="btn" id="btnResume">Continuar</button>
+        <button class="btn ghost" id="btnQuitToMenu">Salir al menú</button>
+      </div>
+    </div>
+
+    <!-- LEVEL COMPLETE -->
+    <div id="screenComplete" class="overlay hidden">
+      <p class="eyebrow" id="completeEyebrow">Nivel superado</p>
+      <h1 class="title-xl" style="font-size:clamp(24px,4vw,38px)" id="completeTitle">¡Misión cumplida!</h1>
+      <div class="stars-big" id="completeStars">★★★</div>
+      <div class="stat-row">
+        <div class="stat"><b id="completeScore">0</b><span>Huesos</span></div>
+        <div class="stat"><b id="completeLevelNum">1</b><span>Nivel</span></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="btnNextLevel">Siguiente nivel →</button>
+        <button class="btn ghost" id="btnBackToMap">Mapa</button>
+      </div>
+    </div>
+
+    <!-- GAME OVER -->
+    <div id="screenOver" class="overlay hidden">
+      <p class="eyebrow">Aterrizaje forzoso</p>
+      <h1 class="title-xl" style="font-size:clamp(24px,4vw,38px)">¡Se acabaron las vidas!</h1>
+      <div class="stat-row">
+        <div class="stat"><b id="overScore">0</b><span>Huesos</span></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="btnRetry">Reintentar</button>
+        <button class="btn ghost" id="btnOverToMap">Mapa</button>
+      </div>
+    </div>
+
+    <footer class="credit">Un Regalito para mi princesita</footer>
+  </div>
+</div>
+
+<!-- =====================================
+PANTALLA DE CARGA
+====================================== -->
+
+<div id="loaderScreen">
+
+    <div class="loader-bg">
+
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+
+    </div>
+
+    <div class="loader-content">
+
+        <img src="images/snoopy.png" id="loaderDog">
+
+        <h1>Snoopy Adventure</h1>
+
+        <p>Cargando la aventura...</p>
+
+        <div class="loadingBar">
+
+            <div id="loadingFill"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="audio/musica.mp3" type="audio/mpeg">
+</audio>
+
+<script src="script.js"></script>
+</body>
+</html>
